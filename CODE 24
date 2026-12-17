@@ -1,0 +1,95 @@
+#include <stdio.h>
+
+int main()
+{
+    int marks[50][20];
+    int students, subjects;
+    int i, j, total;
+    int topper = 0, highestTotal = -1;
+    float average, subjectAverage;
+    float highestAverage = -1;
+
+    printf("Enter number of students: ");
+    scanf("%d", &students);
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &subjects);
+
+    for(i = 0; i < students; i++)
+    {
+        printf("Enter marks for Student %d:\n", i + 1);
+
+        for(j = 0; j < subjects; j++)
+        {
+            scanf("%d", &marks[i][j]);
+        }
+    }
+
+    printf("\nSTUDENT ANALYSIS\n");
+
+    for(i = 0; i < students; i++)
+    {
+        total = 0;
+
+        for(j = 0; j < subjects; j++)
+        {
+            total += marks[i][j];
+        }
+
+        average = (float)total / subjects;
+
+        printf("Student %d Total = %d\n", i + 1, total);
+        printf("Student %d Average = %.2f\n", i + 1, average);
+
+        if(total > highestTotal)
+        {
+            highestTotal = total;
+            topper = i + 1;
+        }
+    }
+
+    printf("\nSUBJECT ANALYSIS\n");
+
+    for(j = 0; j < subjects; j++)
+    {
+        total = 0;
+
+        for(i = 0; i < students; i++)
+        {
+            total += marks[i][j];
+        }
+
+        subjectAverage = (float)total / students;
+
+        printf("Subject %d Total = %d\n", j + 1, total);
+        printf("Subject %d Average = %.2f\n", j + 1, subjectAverage);
+
+        if(subjectAverage > highestAverage)
+        {
+            highestAverage = subjectAverage;
+        }
+    }
+
+    printf("\nTopper = Student %d\n", topper);
+    printf("Highest Total = %d\n", highestTotal);
+    printf("Highest Subject Average = %.2f\n", highestAverage);
+
+    printf("Subject(s) with highest average:\n");
+
+    for(j = 0; j < subjects; j++)
+    {
+        total = 0;
+
+        for(i = 0; i < students; i++)
+        {
+            total += marks[i][j];
+        }
+
+        subjectAverage = (float)total / students;
+
+        if(subjectAverage == highestAverage)
+            printf("Subject %d\n", j + 1);
+    }
+
+    return 0;
+}
